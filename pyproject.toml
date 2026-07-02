@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blood-sugar-analysis"
+version = "0.1.0"
+description = "Educational analysis of synthetic standardized-meal blood glucose responses"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Amirali Amjadi" }]
+dependencies = [
+    "matplotlib>=3.8,<3.11",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+blood-sugar = "blood_sugar_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
